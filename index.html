@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calc II — Hossein's Changes + What We Need</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ivory: #f4f0e8;
+    --ink: #1c1914;
+    --ink-soft: #4a443a;
+    --ink-mute: #8a8171;
+    --rule: #c9c0ad;
+    --blue: #2e4a6f;
+    --ochre: #c8891d;
+    --green: #2d6a4f;
+    --green-bg: #e8f0e8;
+    --amber-bg: #fdf2e3;
+    --red-bg: #f5ebe8;
+    --body: 'Source Serif 4', Georgia, serif;
+    --display: 'Instrument Serif', serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--body); font-size: 16px; line-height: 1.55; color: var(--ink); background: var(--ivory); padding: 48px 28px 80px; }
+  .page { max-width: 740px; margin: 0 auto; }
+
+  header { margin-bottom: 36px; padding-bottom: 16px; border-bottom: 1px solid var(--rule); }
+  .eyebrow { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-mute); margin-bottom: 16px; }
+  h1 { font-family: var(--display); font-weight: 400; font-size: 38px; line-height: 1.0; margin-bottom: 10px; }
+  h1 em { font-style: italic; color: var(--blue); }
+  .subtitle { font-style: italic; color: var(--ink-soft); font-size: 15px; }
+
+  h2 { font-family: var(--display); font-weight: 400; font-size: 24px; margin: 36px 0 16px; color: var(--ink); border-bottom: 1px solid var(--rule); padding-bottom: 6px; }
+
+  p { margin-bottom: 12px; max-width: 36em; }
+  strong { color: var(--ink); }
+
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+  th { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; text-align: left; padding: 8px 10px; border-bottom: 2px solid var(--rule); color: var(--ink-mute); }
+  td { padding: 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    white-space: nowrap;
+    font-weight: 500;
+  }
+  .tag-reorder { background: var(--amber-bg); color: var(--ochre); }
+  .tag-new { background: var(--red-bg); color: #a4303f; }
+  .tag-trivial { background: var(--green-bg); color: var(--green); }
+  .tag-custom { background: #e8e4f0; color: #5b4a8a; }
+
+  .ask-box {
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--ochre);
+    border-radius: 4px;
+    padding: 14px 18px;
+    margin: 14px 0;
+  }
+  .ask-box h3 {
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 17px;
+    color: var(--blue);
+    margin-bottom: 6px;
+  }
+  .ask-box p { font-size: 14.5px; margin-bottom: 8px; }
+  .ask-box .when {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ochre);
+    margin-top: 8px;
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  @media (max-width: 560px) { .summary-grid { grid-template-columns: 1fr; } }
+  .summary-card {
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 14px 16px;
+  }
+  .summary-card .num {
+    font-family: var(--mono);
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--blue);
+  }
+  .summary-card .label {
+    font-size: 13px;
+    color: var(--ink-mute);
+    margin-top: 2px;
+  }
+
+  a { color: var(--blue); text-decoration: underline; text-decoration-color: var(--ochre); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+  .footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--ink-mute); font-family: var(--mono); }
+</style>
+</head>
+<body>
+<main class="page">
+
+<header>
+  <div class="eyebrow">Calc II &middot; Build Reference &middot; April 2026</div>
+  <h1>What Changed <em>and What We Need</em></h1>
+  <p class="subtitle">Hossein's review vs. running straight from Paul's. Quick reference for the build.</p>
+</header>
+
+<div class="summary-grid">
+  <div class="summary-card"><div class="num">6</div><div class="label">structural changes from original plan</div></div>
+  <div class="summary-card"><div class="num">4</div><div class="label">items need custom content (not just Paul's links)</div></div>
+  <div class="summary-card"><div class="num">3</div><div class="label">things we need from Hossein now</div></div>
+  <div class="summary-card"><div class="num">42</div><div class="label">Paul's sections covered (4 Calc I + 38 Calc II)</div></div>
+</div>
+
+<h2>What changed from "just run Paul's in order"</h2>
+
+<table>
+  <thead>
+    <tr><th>Change</th><th>Type</th><th>Feasibility</th><th>What it requires</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Reorder: Applications first, then Techniques</strong><br>Area/volume/work (Calc I) now in U2, before IBP/trig sub. Hossein: students see WHY they need better tools before learning them.</td>
+      <td><span class="tag tag-reorder">reorder</span></td>
+      <td>Easy. Just link to Paul's sections in a different sequence. All content exists.</td>
+      <td>Rewrite course plan table (done). No new content.</td>
+    </tr>
+    <tr>
+      <td><strong>Add disk/washer/shell/work from Calc I</strong><br>Paul's Calc I Ch 6. Not in our Calc II scrape.</td>
+      <td><span class="tag tag-new">new source</span></td>
+      <td>Easy. Paul's Calc I is online, just not scraped. Link directly.</td>
+      <td>Textbook reading pages link to Paul's Calc I URLs. <strong>Need problems</strong> (not in our batting cage or question bank). Ask Hossein or generate.</td>
+    </tr>
+    <tr>
+      <td><strong>Compress integration techniques: 4 units &rarr; 3</strong><br>Merged 7.5/7.6 (roots/quadratics) with 7.3/7.4 (trig sub/PF).</td>
+      <td><span class="tag tag-reorder">reorder</span></td>
+      <td>Easy. 7.5 and 7.6 are short sections. Hossein confirmed they're "mechanical."</td>
+      <td>One combined problem set instead of two. Slightly heavier week (4 sections vs 2).</td>
+    </tr>
+    <tr>
+      <td><strong>Polar before Series</strong><br>Was: Techniques &rarr; Apps &rarr; Parametric &rarr; Polar &rarr; Series (Paul's order).<br>Now: Apps &rarr; Techniques &rarr; Parametric &rarr; Polar &rarr; Series (Hossein's order).</td>
+      <td><span class="tag tag-reorder">reorder</span></td>
+      <td>Easy. These chapters are independent. Just sequencing.</td>
+      <td>Nothing new. Same Paul's sections, different unit numbers.</td>
+    </tr>
+    <tr>
+      <td><strong>Trig review reference sheet before polar (U9)</strong><br>Hossein: "if you know your trig really well, you're good to go." Students often don't.</td>
+      <td><span class="tag tag-custom">custom</span></td>
+      <td>Easy. 1-page reference sheet.</td>
+      <td>We create it: Pythagorean identities (know 1, derive 2), double-angle, half-angle, sum/difference. Ask Hossein to review or contribute his version.</td>
+    </tr>
+    <tr>
+      <td><strong>Transcendentals review sheet (U1)</strong><br>Derivatives + integrals of sin, cos, tan, arcsin, ln, e^{f(x)} with chain rule.</td>
+      <td><span class="tag tag-custom">custom</span></td>
+      <td>Easy. 1-page reference sheet.</td>
+      <td>We create it. Standard Calc I material in cheat-sheet format.</td>
+    </tr>
+    <tr>
+      <td><strong>Add definite IBP to KLOs</strong><br>Hossein: "HUGE especially certain Calc III problems require IBP using bounds of integration."</td>
+      <td><span class="tag tag-trivial">trivial</span></td>
+      <td>Done. KLO-2.1 updated.</td>
+      <td>Include definite IBP problems in U3 problem set. Paul 7.1 already covers this.</td>
+    </tr>
+    <tr>
+      <td><strong>Mixed-technique problems</strong><br>Exercises requiring 2+ techniques chained together.</td>
+      <td><span class="tag tag-trivial">trivial</span></td>
+      <td>Done. KLO-2.9 added.</td>
+      <td>Include mixed-technique problems in U5 problem set. Paul 7.7 (Strategy) has these.</td>
+    </tr>
+    <tr>
+      <td><strong>Partial fractions mini-refresher</strong><br>Hossein: "many precalc courses either do not cover it or students do not retain it."</td>
+      <td><span class="tag tag-custom">custom</span></td>
+      <td>Easy. Brief resource page or section in U4.</td>
+      <td>We write a short refresher (long division, factoring review) or ask Hossein if he has one.</td>
+    </tr>
+    <tr>
+      <td><strong>Convergence test cheat sheet (U11)</strong><br>Hossein: "give them a cheat sheet on how to know which one to use."</td>
+      <td><span class="tag tag-custom">custom</span></td>
+      <td>Easy. 1-page decision tree / flowchart.</td>
+      <td>We create it. Common resource; many good versions exist online for reference.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>What we need to build (not in Paul's)</h2>
+
+<p>Everything else is just linking to Paul's sections in the right order. These 4 items require custom content:</p>
+
+<table>
+  <thead><tr><th>Item</th><th>Unit</th><th>Effort</th><th>Could Hossein help?</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>Transcendentals review reference sheet</td>
+      <td>U1</td>
+      <td>30 min to write</td>
+      <td>Yes, he probably has one from his textbook</td>
+    </tr>
+    <tr>
+      <td>Trig identities review reference sheet</td>
+      <td>U9 (before polar)</td>
+      <td>30 min to write</td>
+      <td>Yes, he specifically mentioned a derivation approach (know sin^2+cos^2=1, derive the rest)</td>
+    </tr>
+    <tr>
+      <td>Partial fractions mini-refresher</td>
+      <td>U4 resource page</td>
+      <td>45 min to write</td>
+      <td>Yes, he flagged it as a pain point he knows well</td>
+    </tr>
+    <tr>
+      <td>Convergence test cheat sheet / decision tree</td>
+      <td>U11 resource page</td>
+      <td>45 min to write</td>
+      <td>Yes, he recommended it explicitly</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>What we need from Hossein right now</h2>
+
+<p>These are the asks that impact the build this week. Everything else can wait for his post-build review.</p>
+
+<div class="ask-box">
+  <h3>1. Problems for U2 (Calc I applications)</h3>
+  <p>
+    We have zero problems for area between curves, disk/washer, shell method, and work.
+    Our scrape and batting cage only cover Paul's Calc II (Ch 7-10). Hossein's textbook
+    covers Calc I and II. If he can send us 15-20 good problems for these topics
+    (any format), we use them directly in PS-1 and as batting cage seeds.
+  </p>
+  <p>
+    <strong>If he can't:</strong> We generate from Paul's Calc I practice problems
+    (they exist online, we just didn't scrape them) + synthetic generation. Doable
+    but his curated problems would be better.
+  </p>
+  <div class="when">Priority: HIGH. Needed before U2 build (Wednesday).</div>
+</div>
+
+<div class="ask-box">
+  <h3>2. His reference sheets (if he has them)</h3>
+  <p>
+    He almost certainly has a transcendentals cheat sheet and a trig identities
+    reference from his own teaching. If he sends them, we adapt rather than write
+    from scratch. If not, we write our own (easy, just slower).
+  </p>
+  <p>
+    Same for the partial fractions refresher and convergence test guide. He may
+    have preferred versions from his classes.
+  </p>
+  <div class="when">Priority: MEDIUM. Nice to have by Thursday. We can write our own if needed.</div>
+</div>
+
+<div class="ask-box">
+  <h3>3. Supplementary video links / walkthrough preferences</h3>
+  <p>
+    He mentioned "preferred ways to explain certain topics." Which ones? Which
+    units? If he has YouTube links, his own recorded walkthroughs, or specific
+    resources he likes, we slot them into the supplementary resources pages.
+  </p>
+  <p>
+    This isn't blocking the build. We can add these after the main structure is done.
+    But if he sends them early, we integrate as we go.
+  </p>
+  <div class="when">Priority: LOW for build, HIGH for quality. Anytime this week.</div>
+</div>
+
+<h2>What we DON'T need from Hossein right now</h2>
+
+<p>To be clear, these are <strong>not</strong> blocking:</p>
+<ul style="margin: 12px 0 0 20px; font-size: 15px; color: var(--ink-soft);">
+  <li>KLO review is done. He approved them.</li>
+  <li>Course plan ordering is done. We adopted his recommendation.</li>
+  <li>Problem review for U3-U12 (Paul's covers these; he reviews post-build).</li>
+  <li>Full course walkthrough (that's the Friday-Monday review cycle).</li>
+</ul>
+
+<div class="footer">
+  Last updated: 2026-04-14 &middot; Samuel Wachtel
+</div>
+
+</main>
+</body>
+</html>
